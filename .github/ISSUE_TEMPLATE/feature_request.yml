@@ -1,0 +1,26 @@
+name: Idea or request
+description: Something one of the fixes should do, or do better.
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: game
+    attributes:
+      label: Game
+      options:
+        - Wuthering Waves (Steam launcher)
+        - Star Rail
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like
+      description: What it should do, and what you're putting up with at the moment.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Something you've already tried, or a link to where someone else has solved it.

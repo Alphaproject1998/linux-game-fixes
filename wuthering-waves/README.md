@@ -23,9 +23,11 @@ Unofficial, and nothing to do with Kuro Games.
 - **It goes black when you move it to another screen**, and stays that way until you click into something else. The helper waits for the window to stop moving, tells Wine to redraw it, and keeps at it until it's back. It still flashes black while you drag it across screens.
 - **The game opens to a white screen.** That's not the game, it's the notice popup on top of it, fullscreen and blank. The game's popups are a separate browser that hands each page over as a shared GPU texture, and Proton's Wine can't open those. The game has a switch of its own for drawing them on the CPU instead, an empty `usebitmap.flag` next to `KRWebClient.exe`, so the wrapper puts that in the game folder on every launch. The game folder only exists once the launcher has started downloading it, so this lands from the launch after that. It also fixes the other in-game web pages, like Convene history, which used to sit on a solid black background and now get the same dimmed backdrop as on Windows.
 
+DW-Proton has its own fix for two of these now, the space info error and the white popups, so on that one the wrapper is doing them a second time. It hasn't caused any problems for me, and the rest still come from here.
+
 ## Requirements
 
-- Steam on Linux with a Proton build set for the game. I've only tested Proton-CachyOS 11.0 (20260703). Others will probably work, and I'd like to hear either way.
+- Steam on Linux with a Proton build set for the game. Since 4.0 (December 2026) that needs to be [DW-Proton](https://dawn.wine/dawn-winery/dwproton) 11.0-20 or newer, which is what I play on now. I used Proton-CachyOS 11.0 (20260703) up to then, but 4.0 doesn't start on it, or on GE-Proton11-11. Newer versions of those two might be fine, I haven't tried them, and I'd like to hear either way.
 - `python3`, `libX11` and `libXext` for the helper. Pretty much every desktop has them already. Without them the launcher still works, just with the black frame, no cursor and no redraw.
 - Mine is Arch with KDE Plasma 6.8 on Wayland and an NVIDIA card (driver 615.78). Proton runs on Xwayland there, which is what the helper talks to.
 
@@ -82,6 +84,16 @@ Take it out of the launch options. If you want the prefix and game folder back e
 - `launcher-window.py` is the helper: the edge trim, the cursor and the redraw.
 
 ## When something's wrong
+
+**"Error code [40]: Failed to load kernel32.dll"** when the game starts means your Proton is older than the game needs. 4.0 brought this one in, and reinstalling the game won't help, but changing Proton will (see [Requirements](#requirements)).
+
+**The launcher offers to install a game you already have**, usually right after changing Proton. Don't press Install, the game is still there and the launcher is just looking in the wrong place. It remembers the game by its path on the `S:` drive, and that drive isn't the same folder in every Proton: it's `steamapps` on DW-Proton and Proton-CachyOS, but the whole Steam library on GE-Proton. Going back to the Proton you had before sorts it. If you'd rather stay on GE-Proton, close the launcher and add a link in the Steam library the game is in (the folder with `steamapps` inside it), so the old path works there too:
+
+```
+ln -s steamapps/common common
+```
+
+If there's already a `common` folder next to `steamapps`, that's one the launcher made while it was looking in the wrong place, so check there's no game in it and rename it first.
 
 The launcher logs to `pfx/drive_c/users/steamuser/AppData/Roaming/KRLauncher/C50019/log` in the game's prefix (`steamapps/compatdata/3513350`), but they're scrambled: every byte is XORed with `0x09`. This reads one:
 

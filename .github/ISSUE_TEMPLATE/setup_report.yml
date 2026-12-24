@@ -1,0 +1,56 @@
+name: Works (or doesn't) on my setup
+description: Tried one of the fixes on a different machine? Tell me how it went and I'll add it to the README.
+labels: ["setup report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every README here only speaks for the machine it was worked out on. Reports from other setups are how that changes, and "it just worked" is as useful to me as "it didn't".
+
+        If something's actually broken, the "Something's broken" form asks for the logs as well.
+  - type: dropdown
+    id: game
+    attributes:
+      label: Game
+      options:
+        - Wuthering Waves (Steam launcher)
+        - Star Rail
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: How did it go
+      options:
+        - Works as the README says
+        - Works, but I had to change something
+        - Doesn't work
+    validations:
+      required: true
+  - type: input
+    id: proton
+    attributes:
+      label: Proton build
+      placeholder: DW-Proton 11.0-20
+    validations:
+      required: true
+  - type: input
+    id: fix-version
+    attributes:
+      label: Version of the fix
+      description: For Wuthering Waves, `wuwa-launch --version` prints it. For Star Rail, it's the version line at the top of its README.
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Your setup
+      description: Distro, desktop, Wayland or X11, GPU and driver version (on NVIDIA, `nvidia-smi` shows it in the top row). If it's a laptop with two GPUs, say so. Steam Deck counts too.
+      placeholder: Arch, KDE Plasma 6.8 on Wayland, RTX 3090 on driver 615.78
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: What you had to change or add, and anything odd you noticed on the way.

@@ -1,0 +1,67 @@
+name: Something's broken
+description: One of the fixes isn't working for you, or a game breaks with it in place.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting it. Have a quick look at the game's README first: Star Rail has a "Known bugs" section, and Wuthering Waves has "When something's wrong" with where its logs are and how to read them.
+
+        I only have my own machine to test on, so the more of your setup you can fill in below, the better the chance I can work out what's different.
+  - type: dropdown
+    id: game
+    attributes:
+      label: Game
+      options:
+        - Wuthering Waves (Steam launcher)
+        - Star Rail
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you got instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to make it happen
+      description: The steps, if you know them. "Every launch" or "only after the game updates" helps too.
+  - type: input
+    id: proton
+    attributes:
+      label: Proton build
+      description: The exact one, as Steam or ProtonPlus names it.
+      placeholder: DW-Proton 11.0-20
+    validations:
+      required: true
+  - type: input
+    id: fix-version
+    attributes:
+      label: Version of the fix
+      description: For Wuthering Waves, `wuwa-launch --version` prints it. For Star Rail, it's the version line at the top of its README.
+  - type: textarea
+    id: setup
+    attributes:
+      label: Your setup
+      description: Distro, desktop, Wayland or X11, GPU and driver version (on NVIDIA, `nvidia-smi` shows it in the top row). If it's a laptop with two GPUs, say so.
+      placeholder: Arch, KDE Plasma 6.8 on Wayland, RTX 3090 on driver 615.78
+    validations:
+      required: true
+  - type: textarea
+    id: launch-options
+    attributes:
+      label: Launch options
+      description: Everything in the game's Launch Options box in Steam, or how you start it if it isn't through Steam.
+      render: text
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: |
+        For Wuthering Waves, the launcher log (the README has the one-liner that unscrambles it) and anything that looks relevant from `~/steam-3513350.log` after a launch with `PROTON_LOG=1`.
+        For Star Rail, the game's `Player.log` (the README says where it is), and Proton's output from `PROTON_LOG=1 ./star-rail-launch > star-rail.log 2>&1`. If you start it from Steam instead, put `PROTON_LOG=1 %command%` in its launch options and it writes a `steam-*.log` in your home folder.
+        Paste the part around the problem, or drag the whole file in if you're not sure which part that is. Proton's logs get big, so zip those first.
+        Give them a skim before posting, they can have your username and PC name in them.
